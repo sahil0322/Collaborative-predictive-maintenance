@@ -1,0 +1,54 @@
+# Default experiment configuration (PRD v2.0). All experiment settings live here.
+project: collaborative-predictive-maintenance
+paths: {raw: data/raw, processed: data/processed, results: results}
+data: {subsets: [FD001, FD002]}          # core design; add FD003/FD004 for the stretch version
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+rul: {cap: 125, cap_grid: [100, 125, 150]}   # cap is overridden by configs/tuned.yaml after scripts/tune.py
+features:
+  window: 10          # trailing window for rolling mean/std/slope
+  lag: 5              # lagged value offset
+  min_within_std: 0.01   # sensor dropped if within-condition std is below this in every subset
+  condition_counts: {FD001: 1, FD002: 6, FD003: 1, FD004: 6}
+fleet:
+  n_sites: 8
+  site_sizes: [20, 10, 10, 10, 10, 10, 5, 5]   # sum must fit the FD001 pool (80) so H0 is possible
+  val_fraction: 0.2
+  target_sites: [4, 5]                          # sites that receive scarcity
+  levels: [H0, H1, H2]
+  h1_fd002_share: [0.5, 0.2, 0.8, 0.5, 0.2, 0.8, 0.5, 0.5]
+  h2_site_subset: [FD001, FD002, FD001, FD002, FD001, FD002, FD001, FD002]
+  scarcity: [1.0, 0.5, 0.25, 0.1]
+  min_engines: 2
+  val_cuts_per_engine: 5
+  min_cut_cycle: 30
+model:
+  base: hgb
+  random_state: 0
+  hgb: {max_iter: 150, learning_rate: 0.05, max_depth: 6, min_samples_leaf: 20, l2_regularization: 1.0}
+  hgb_grid:
+    - {max_iter: 150, learning_rate: 0.05, max_depth: 6, min_samples_leaf: 20, l2_regularization: 1.0}
+    - {max_iter: 300, learning_rate: 0.05, max_depth: 4, min_samples_leaf: 40, l2_regularization: 1.0}
+    - {max_iter: 100, learning_rate: 0.10, max_depth: 8, min_samples_leaf: 20, l2_regularization: 5.0}
+    - {max_iter: 400, learning_rate: 0.03, max_depth: 5, min_samples_leaf: 30, l2_regularization: 1.0}
+tuning: {seeds: [0, 1, 2], level: H1}
+collab:
+  kappa_grid: [2, 5, 10, 20]          # selectable on validation (PRD Section 8.4)
+  kappa_sens_extra: [50, 100]         # shown in Experiment 4 only; never selectable
+  sigma_mult_grid: [0.25, 0.5, 1.0, 2.0, 4.0]
+  fixed_alphas: [0.2, 0.4, 0.6, 0.8]
+  n_clusters: 3
+uncertainty: {enabled: true, levels: [H1], quantiles: [0.1, 0.9]}
+cost_experiment: {levels: [H1], scarcity: [1.0, 0.25]}
+dashboard_run: {level: H1, seed: 0, scarcity: [1.0, 0.25]}
+stats: {n_boot: 2000, ci: 0.95, min_improvement_pct: 5.0, primary_eval: capped, rq3_min_pp: 5.0}
+cost:
+  c_prev: 1.0
+  c_fail_ratios: [5, 10, 20]
+  default_ratio: 10
+  c_waste: 0.01
+  c_down: 0.5
+  downtime_fail_cycles: 10
+  downtime_prev_cycles: 1
+  h_grid: [5, 10, 15, 20, 25, 30, 40, 50, 60, 80]
+  fixed_T_grid: [60, 80, 100, 120, 140, 160, 180]
+  persistence: 3

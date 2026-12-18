@@ -1,0 +1,21 @@
+skip H0_s0
+skip H0_s1
+skip H0_s2
+skip H0_s3
+skip H0_s4
+skip H0_s5
+skip H0_s6
+skip H0_s7
+skip H0_s8
+done H0_s9 in 35s (total 35s)
+done H1_s0 in 93s (total 128s)
+done H1_s1 in 74s (total 201s)
+done H1_s2 in 77s (total 278s)
+done H1_s3 in 74s (total 352s)
+done H1_s4 in 79s (total 431s)
+done H1_s5 in 77s (total 508s)
+done H1_s6 in 74s (total 581s)
+done H1_s7 in 76s (total 657s)
+done H1_s8 in 76s (total 733s)
+done H1_s9 in 75s (total 809s)
+done H2_s0 in 39s (total 847s)

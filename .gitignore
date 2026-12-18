@@ -1,0 +1,21 @@
+data/raw/
+data/processed/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+results/predictions/parts/
+
+.venv/
+results_backup/
+CMAPSSData.zip
+.env
+*.py[cod]
+
+
+# Local tooling and archives
+*.zip
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

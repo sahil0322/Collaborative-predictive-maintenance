@@ -1,0 +1,10 @@
+# Written by scripts/tune.py using validation engines only.
+model:
+  hgb:
+    l2_regularization: 1.0
+    learning_rate: 0.05
+    max_depth: 6
+    max_iter: 150
+    min_samples_leaf: 20
+rul:
+  cap: 150
