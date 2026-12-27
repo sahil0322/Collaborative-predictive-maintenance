@@ -48,6 +48,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
 ```
+Once launched, open http://localhost:8501 in your browser to access the dashboard.
 
 The dashboard uses generated results, which must be present in `results/`. For full reproduction, obtain the C-MAPSS files described in [dataset provenance](data/README.md), extract the six FD001/FD002 train, test and RUL text files into `data/raw/`, then run:
 
@@ -68,4 +69,3 @@ On systems with Make, `make reproduce`, `make test` and `make dashboard` provide
 This is a centralized simulation, not a federated or industrially validated system. Shared normalization precedes scarcity; cost estimates use illustrative parameters and validation trajectories also used for tuning. Nominal uncertainty intervals under-cover and are not safety bounds. RQ3–RQ6 decision rules followed a preliminary run. Numerical reproduction was close but not byte-identical.
 
 See the [research report](reports/research_report.md), [reproduction audit](docs/reproduction_audit.md) and [dataset provenance](data/README.md) for details. Additional dashboard views are in `docs/screenshots/`.
-i hope you understand the project..
