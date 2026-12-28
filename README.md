@@ -48,6 +48,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
 ```
+Once launched, open http://localhost:8501 in your browser to access the dashboard.
 
 Precomputed demonstration results are included in `results/`, so the dashboard can launch immediately after installation. For full reproduction, obtain the C-MAPSS files described in [dataset provenance](data/README.md), extract the six FD001/FD002 train, test and RUL text files into `data/raw/`, then run:
 
