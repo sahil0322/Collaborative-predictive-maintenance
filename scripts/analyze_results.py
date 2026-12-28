@@ -154,10 +154,12 @@ def main():
     hyp, extra = evaluate_hypotheses(df, meta, cost_cmp, cfg)
     hyp.to_csv(met / "hypotheses.csv", index=False)
     extra["rq4_obs"].to_csv(met / "rq4_site_observations.csv", index=False)
-    with open(met / "hypotheses.md", "w") as f:
+    with open(met / "hypotheses.md", "w", encoding="utf-8") as f:
         f.write("| ID | Hypothesis | Outcome | Evidence |\n|---|---|---|---|\n")
         for r in hyp.itertuples():
-            f.write(f"| {r.id} | {r.hypothesis} | **{r.outcome}** | {r.evidence} |\n")
+            hypothesis = r.hypothesis.replace("|", r"\|")
+            evidence = r.evidence.replace("|", r"\|")
+            f.write(f"| {r.id} | {hypothesis} | **{r.outcome}** | {evidence} |\n")
     n_comp = len(imp) + len(pd.read_csv(met / "exp1_paired_comparisons.csv")) + (len(cost_cmp) if cost_cmp is not None else 0)
     (met / "n_comparisons.txt").write_text(str(n_comp))
     print(hyp[["id", "outcome"]].to_string(index=False))

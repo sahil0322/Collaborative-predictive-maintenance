@@ -7,10 +7,18 @@ The project owner ran the full pipeline on Windows with Python 3.12: 120 runs, 6
 - Cost simulations use validation trajectories also used for kappa selection; cross-fitting thresholds does not remove that dependence.
 - RQ3 is an endpoint contrast; RQ5 is not an equivalence test. RQ3–RQ6 rules followed a preliminary run. Multiple comparisons are exploratory.
 - Nominal 80% intervals under-cover and are not safety bounds.
-- Literature details and original dataset download URL/date still require verification. Notebooks are unexecuted wrappers.
+- The five literature references now have verified bibliographic records. The original download URL/date remain unknown; the supplied archive matches the NASA Zenodo record by MD5. Notebooks are unexecuted wrappers.
 
 ## Patch scope
 Dashboard display fixes, method-specific maintenance windows, documentation, ignore rules and deprecation cleanup. No training code, configs, numerical hypothesis rules or results changed. Existing hypothesis CSV wording remains historical; consult this note for interpretation.
 
 ## Post-patch verification
 Windows: all 40 tests passed in 52.89 seconds. Visual review confirmed the display corrections. Method-specific windows are implemented on Fleet Overview; Maintenance Planning uses collaborative predictions only. Interactive method switching on Fleet Overview has not yet been manually verified.
+
+## Publication clarification
+
+The scarcity settings in the saved artifacts are nominal fractions. Each target site begins with 10 training engines. The actual retained counts for the 100%, 50%, 25% and 10% settings are 10, 5, 3 and 2 respectively, due to rounding and the two-engine minimum. This changes the interpretation of the 35.3% improvement, while the prediction values and hypothesis outcomes remain as reproduced. Archived graphs and tables retain their nominal scenario labels.
+
+Final Windows regression test before publication: 40 passed in 42.70 seconds.
+
+Publication patch: all 40 tests passed in 16.67 seconds on Linux with Python 3.12, pinned dependencies, the original dataset, and the bundled results.

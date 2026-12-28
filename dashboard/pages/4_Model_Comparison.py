@@ -17,7 +17,7 @@ base["Method"] = base["method"].map(METHOD_LABEL)
 if base.empty:
     st.warning("No results for this selection.")
     st.stop()
-sc = st.sidebar.selectbox("Data kept", sorted(base["scarcity"].unique(), reverse=True), format_func=lambda f: f"{f:.0%}")
+sc = st.sidebar.selectbox("Nominal data kept", sorted(base["scarcity"].unique(), reverse=True), format_func=lambda f: f"{f:.0%}")
 one = base[base["scarcity"] == sc]
 st.subheader("Error by method")
 st.caption("MAE: average absolute error in cycles. RMSE punishes big misses. C-MAPSS score punishes late predictions more than early ones "
@@ -28,7 +28,7 @@ c2.dataframe(one[["Method", "MAE", "RMSE", "SCORE_mean"]].round(2), hide_index=T
 st.subheader("Scarcity curves")
 curve = base[base["method"].isin(["independent", "global", "cluster", "collab_uniform", "collab_sim"])]
 fig = px.line(curve.sort_values("scarcity"), x="scarcity", y="MAE", color="Method", markers=True, log_x=True,
-              labels={"scarcity": "Share of target-site data kept"})
+              labels={"scarcity": "Nominal share of target-site training data"})
 fig.update_xaxes(tickmode="array", tickvals=sorted(curve["scarcity"].unique()), tickformat=".0%")
 st.plotly_chart(fig, width="stretch")
 st.subheader("Hypothesis outcomes")

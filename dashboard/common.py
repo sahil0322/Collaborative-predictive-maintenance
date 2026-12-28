@@ -21,6 +21,7 @@ def banner(title: str, one_liner: str):
     st.title(title)
     st.caption(one_liner)
     st.info(SIM_NOTE)
+    st.caption("Data-retention percentages are nominal settings. Actual training-engine counts reflect rounding and the minimum per site.")
 
 
 def results_ready() -> bool:
@@ -48,4 +49,4 @@ def load_metric(name: str) -> pd.DataFrame:
 
 
 def scarcity_label(f: float) -> str:
-    return f"{f:.0%} of target-site data"
+    return f"{f:.0%} nominal target-site data"

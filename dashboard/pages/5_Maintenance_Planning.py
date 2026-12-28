@@ -30,10 +30,10 @@ cost = load_metric("cost_summary_by_scarcity.csv")
 cc = d["meta"]["cost"]
 ratio = st.sidebar.selectbox("Failure : planned cost ratio", cc["c_fail_ratios"], index=cc["c_fail_ratios"].index(cc["default_ratio"]))
 avail = sorted(cost["scarcity"].unique(), reverse=True)
-sc2 = st.sidebar.selectbox("Cost scenario (data kept)", avail, format_func=lambda f: f"{f:.0%}")
+sc2 = st.sidebar.selectbox("Cost scenario (nominal data kept)", avail, format_func=lambda f: f"{f:.0%}")
 x = cost[(cost["scarcity"] == sc2) & (cost["ratio"] == ratio)].drop(columns=["scarcity", "ratio"]).T.reset_index()
 x.columns = ["policy", "mean cost per engine"]
-st.plotly_chart(px.bar(x, x="policy", y="mean cost per engine", title=f"Mean cost per engine, ratio {ratio}:1 ({sc2:.0%} data)"), width="stretch")
+st.plotly_chart(px.bar(x, x="policy", y="mean cost per engine", title=f"Mean cost per engine, ratio {ratio}:1 ({sc2:.0%} nominal data)"), width="stretch")
 st.caption("Policies were simulated on held-out validation engines with full run-to-failure histories; thresholds were chosen with "
            "cross-fitting. These validation engines also inform collaboration tuning, so this is not independent test evidence. Costs use invented parameters and are NOT measured savings.")
 st.markdown(f"**Cost assumptions:** planned replacement = {cc['c_prev']}, failure = ratio × planned, unused life = {cc['c_waste']} per cycle, "

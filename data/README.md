@@ -1,6 +1,18 @@
 # Dataset provenance
 
-NASA C-MAPSS turbofan simulation, FD001 and FD002 used. Original download URL and date not confirmed. Archive supplied for this audit on 2026-12-18 (not the original download date). Raw data is excluded from Git.
+The experiments use FD001 and FD002 from the Turbofan Engine Degradation Simulation Data Set (C-MAPSS), supplied by NASA Ames Prognostics Center of Excellence (PCoE).
+
+- **Dataset citation:** Saxena, A., & Goebel, K. (2008). Turbofan Engine Degradation Simulation Data Set. NASA Prognostics Data Repository, NASA Ames Research Center, Moffett Field, CA.
+- **NASA source:** [PCoE data repository, dataset 6](https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/).
+- **Matching archive:** [PCoE Turbofan Engine Degradation Simulation, version 2, Zenodo](https://doi.org/10.5281/zenodo.15346912), published by NASA Diagnostics and Prognostics Group. The record lists [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+- **Download:** [CMAPSSData.zip](https://zenodo.org/records/15346912/files/CMAPSSData.zip?download=1). The original download URL and date of the project's copy are unknown. The archive's MD5 was verified on Windows and matches the Zenodo record exactly.
+- **Related paper:** Saxena, A., Goebel, K., Simon, D., & Eklund, N. (2008). Damage propagation modeling for aircraft engine run-to-failure simulation. [DOI: 10.1109/PHM.2008.4711414](https://doi.org/10.1109/PHM.2008.4711414).
+
+Raw data and the archive (including the accompanying article PDF) are excluded from Git. The experiments alter the original data by grouping engines into simulated sites, selecting training subsets, normalizing sensors, deriving causal features and RUL targets, and producing predictions, tables and visualizations. NASA-derived data are credited under the source archive's CC BY 4.0 terms. See [results notice](../results/NOTICE.md). NASA's data provision does not imply endorsement of this project.
+
+## Archive verification
+
+MD5 of the supplied archive and matching Zenodo record: `79a22f36e80606c69d0e9e4da5bb2b7a`.
 
 SHA-256 of supplied archive: `74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f`
 
